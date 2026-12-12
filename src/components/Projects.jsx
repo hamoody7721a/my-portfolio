@@ -1,114 +1,134 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
+import * as THREE from 'three'
 import { useLanguage } from '../LanguageContext'
 
-function ProjectCard({ project, viewLabel }) {
-  const cardRef = useRef(null)
+function Laptop3D() {
+  const mountRef = useRef(null)
 
-  const handleMouseMove = (e) => {
-    const card = cardRef.current
-    if (!card) return
-    const rect = card.getBoundingClientRect()
-    const x = e.clientX - rect.left
-    const y = e.clientY - rect.top
+  useEffect(() => {
+    const container = mountRef.current
+    if (!container) return
 
-    const centerX = rect.width / 2
-    const centerY = rect.height / 2
+    const width = container.clientWidth || 350
+    const height = container.clientHeight || 220
 
-    const rotateX = ((y - centerY) / centerY) * -10
-    const rotateY = ((x - centerX) / centerX) * 10
+    const scene = new THREE.Scene()
+    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000)
+    camera.position.set(0, 1.15, 4.1)
+    camera.lookAt(0, 0.25, 0)
 
-    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`
-  }
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true })
+    renderer.setSize(width, height)
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+    container.appendChild(renderer.domElement)
 
-  const handleMouseLeave = () => {
-    if (cardRef.current) {
-      cardRef.current.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)`
+    const group = new THREE.Group()
+    scene.add(group)
+
+    const silverMat = new THREE.MeshStandardMaterial({
+      color: 0xe2e8f0,
+      roughness: 0.24,
+      metalness: 0.82,
+    })
+    const darkMat = new THREE.MeshStandardMaterial({
+      color: 0x0f172a,
+      roughness: 0.5,
+      metalness: 0.35,
+    })
+
+    const base = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.075, 1.28), silverMat)
+    base.position.set(0, -0.1, 0.05)
+    group.add(base)
+
+    const keysArea = new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.018, 0.66), darkMat)
+    keysArea.position.set(0, -0.058, -0.05)
+    group.add(keysArea)
+
+    const trackpad = new THREE.Mesh(
+      new THREE.BoxGeometry(0.56, 0.012, 0.34),
+      new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.3, metalness: 0.6 })
+    )
+    trackpad.position.set(0, -0.058, 0.4)
+    group.add(trackpad)
+
+    // شاشة تعرض كوداً أنيقاً
+    const canvas = document.createElement('canvas')
+    canvas.width = 512
+    canvas.height = 320
+    const ctx = canvas.getContext('2d')
+    ctx.fillStyle = '#090d16'
+    ctx.fillRect(0, 0, 512, 320)
+    ctx.fillStyle = '#1e293b'
+    ctx.fillRect(0, 0, 512, 30)
+    ctx.font = 'bold 17px monospace'
+    ctx.fillStyle = '#818cf8'
+    ctx.fillText('// Selected Projects', 22, 74)
+    ctx.fillStyle = '#22d3ee'
+    ctx.fillText('const apps = ["Jupiter", "Crunchy", "SyriaTIC"];', 22, 114)
+    ctx.fillStyle = '#e2e8f0'
+    ctx.fillText('apps.map((app) => deploy(app));', 22, 154)
+
+    const tex = new THREE.CanvasTexture(canvas)
+    const lidGroup = new THREE.Group()
+    lidGroup.position.set(0, -0.06, -0.56)
+    lidGroup.rotation.x = THREE.MathUtils.degToRad(-18)
+
+    const lid = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.2, 0.045), silverMat)
+    lid.position.y = 0.6
+    lidGroup.add(lid)
+
+    const screen = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.74, 1.06),
+      new THREE.MeshBasicMaterial({ map: tex })
+    )
+    screen.position.set(0, 0.6, 0.025)
+    lidGroup.add(screen)
+
+    group.add(lidGroup)
+
+    scene.add(new THREE.AmbientLight(0xffffff, 1.05))
+    const light = new THREE.DirectionalLight(0xffffff, 2.3)
+    light.position.set(3, 5, 4)
+    scene.add(light)
+
+    let mouseX = 0
+    let mouseY = 0
+    let scrollY = window.scrollY || 0
+
+    const onMove = (e) => {
+      mouseX = (e.clientX / (window.innerWidth || 1200) - 0.5) * 0.65
+      mouseY = (e.clientY / (window.innerHeight || 800) - 0.5) * 0.4
     }
-  }
+    const onScroll = () => {
+      scrollY = window.scrollY || 0
+    }
 
-  return (
-    <div
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="glass-card"
-      style={{
-        padding: '30px',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '15px',
-        transition: 'transform 0.1s ease-out',
-        transformStyle: 'preserve-3d',
-        cursor: 'pointer',
-        position: 'relative',
-        overflow: 'hidden',
-      }}
-    >
-      <div style={{ transform: 'translateZ(30px)', display: 'flex', flexDirection: 'column', flex: 1 }}>
-        <h3 style={{ fontSize: '1.4rem', color: 'var(--text)', marginBottom: '10px' }}>
-          {project.title}
-        </h3>
-        <p
-          style={{
-            color: 'var(--gray)',
-            fontSize: '0.95rem',
-            lineHeight: 1.6,
-            marginBottom: '20px',
-            flex: 1,
-          }}
-        >
-          {project.desc}
-        </p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '20px' }}>
-          {project.tech.split(', ').map((tech) => (
-            <span
-              key={tech}
-              style={{
-                background: 'rgba(99, 102, 241, 0.1)',
-                color: 'var(--primary)',
-                padding: '4px 12px',
-                borderRadius: '20px',
-                fontSize: '0.8rem',
-                fontWeight: 700,
-              }}
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
+    window.addEventListener('pointermove', onMove, { passive: true })
+    window.addEventListener('scroll', onScroll, { passive: true })
 
-        <div
-          style={{
-            display: 'flex',
-            gap: '20px',
-            alignItems: 'center',
-            marginTop: 'auto',
-            flexWrap: 'wrap',
-          }}
-        >
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noreferrer"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '5px',
-              color: 'var(--secondary)',
-              fontWeight: 700,
-              borderBottom: '2px solid var(--secondary)',
-              paddingBottom: '2px',
-              transition: 'color 0.3s',
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text)')}
-            onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--secondary)')}
-          >
-            {viewLabel || 'عرض المشروع ↗'}
-          </a>
-        </div>
-      </div>
-    </div>
-  )
+    let frameId
+    const animate = () => {
+      frameId = requestAnimationFrame(animate)
+      const s = scrollY * 0.002
+      group.rotation.y += (mouseX + s - group.rotation.y) * 0.07
+      group.rotation.x += (-mouseY + s * 0.25 - group.rotation.x) * 0.07
+      renderer.render(scene, camera)
+    }
+    animate()
+
+    return () => {
+      cancelAnimationFrame(frameId)
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('scroll', onScroll)
+      if (renderer.domElement && container.contains(renderer.domElement)) {
+        container.removeChild(renderer.domElement)
+      }
+      tex.dispose()
+      renderer.dispose()
+    }
+  }, [])
+
+  return <div ref={mountRef} style={{ width: '100%', height: '215px' }} />
 }
 
 function Projects() {
@@ -116,24 +136,46 @@ function Projects() {
 
   return (
     <section id="projects">
-      <h2 className="reveal active">{t.projects_title}</h2>
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '20px',
+          marginBottom: '28px',
+        }}
+      >
+        <h2 style={{ margin: 0 }}>{t.projects_title}</h2>
+        {/* لابتوب عائم بدون أي إطار */}
+        <div style={{ width: '100%', maxWidth: '370px' }}>
+          <Laptop3D />
+        </div>
+      </div>
 
-      <style>{`
-        .projects-grid {
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 30px;
-        }
-        @media (max-width: 900px) {
-          .projects-grid {
-            grid-template-columns: 1fr;
-          }
-        }
-      `}</style>
-
-      <div className="projects-grid">
-        {t.projects.map((p, i) => (
-          <ProjectCard key={i} project={p} viewLabel={t.view_project} />
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          gap: '30px',
+        }}
+      >
+        {t.projects.map((proj) => (
+          <div key={proj.title} className="glass-card" style={{ padding: '25px' }}>
+            <h3 style={{ marginTop: 0, marginBottom: '10px' }}>{proj.title}</h3>
+            <p style={{ color: 'var(--gray)', lineHeight: 1.7, marginBottom: '16px' }}>{proj.desc}</p>
+            <div style={{ color: 'var(--secondary)', fontSize: '0.88rem', fontWeight: 700, marginBottom: '16px' }}>
+              {proj.tech}
+            </div>
+            <a
+              href={proj.link}
+              target="_blank"
+              rel="noreferrer"
+              style={{ color: 'var(--primary)', fontWeight: 800 }}
+            >
+              {t.view_project}
+            </a>
+          </div>
         ))}
       </div>
     </section>

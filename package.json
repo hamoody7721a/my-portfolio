@@ -11,11 +11,14 @@
   },
   "dependencies": {
     "firebase": "^12.19.0",
+    "lucide-react": "^1.91.0",
+    "motion": "^15.0.2",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-qr-code": "^2.2.0",
     "react-router-dom": "^7.18.4",
-    "swiper": "^14.2.0"
+    "swiper": "^14.2.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

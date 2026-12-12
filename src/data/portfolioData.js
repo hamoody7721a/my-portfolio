@@ -6,13 +6,13 @@ export const portfolioData = {
     },
     roles: {
       ar: [
-        "مطور واجهات أمامية ومستقل",
-        "مطور React.js و Vite",
+        "مطور ويب متكامل ومستقل (Full-Stack)",
+        "مطور React.js و Next.js و Vite",
         "مؤسس وكالة جوبيتير (Jupiter Agency)",
       ],
       en: [
-        "Front-End Web Developer",
-        "React.js & Freelance Developer",
+        "Full-Stack Web Developer",
+        "React.js, Next.js & Freelance Developer",
         "Founder of Jupiter Agency",
       ],
     },
@@ -26,17 +26,17 @@ export const portfolioData = {
     linkedin: "https://www.linkedin.com/in/mohamad-ghosn-276a80439/",
     portfolioUrl: "https://my-portfolio-rn7.pages.dev",
     summary: {
-      ar: "مطور واجهات أمامية حاصل على دبلوم تقاني في علوم الحاسوب (TIC) من الجامعة الافتراضية السورية (SVU - خريج 2024). متخصص في بناء مواقع وتطبيقات ويب متجاوبة وعصرية باستخدام HTML5 و CSS3 و JavaScript (ES6+) و React.js مع Vite، مع معرفة داعمة بـ PHP وقواعد البيانات (MySQL, SQL Server) وربط الواجهات مع الخدمات الخارجية والـ APIs ومسارات الطلب عبر WhatsApp، ومؤسس وكالة جوبيتير (Jupiter Agency).",
-      en: "Detail-oriented Front-End Web Developer holding a Technical Diploma in Computer Science (TIC) from the Syrian Virtual University (SVU, graduated 2024). Experienced in building responsive, modern web applications using HTML5, CSS3, JavaScript (ES6+), React.js, and Vite, with supporting knowledge of PHP, relational databases (MySQL, SQL Server), REST/third-party APIs, and WhatsApp order workflows, as well as Freelance Developer and Founder of Jupiter Agency.",
+      ar: "مطور ويب متكامل (Full-Stack) حاصل على دبلوم تقاني في علوم الحاسوب (TIC) من الجامعة الافتراضية السورية (SVU - خريج 2024)، ويدرس حالياً بكالوريوس العلوم في علوم الحاسوب (BCS) في جامعة الشعب الأمريكية. متخصص في بناء مواقع وتطبيقات ويب متكاملة وعصرية باستخدام HTML5 و CSS3 و JavaScript (ES6+) و React.js و Next.js مع Vite، إلى جانب تطوير الواجهات الخلفية بـ PHP وإدارة قواعد البيانات (MySQL, SQL Server) وربط الـ APIs ومسارات الطلب عبر WhatsApp، ومؤسس وكالة جوبيتير (Jupiter Agency).",
+      en: "Detail-oriented Full-Stack Web Developer holding a Technical Diploma in Computer Science (TIC) from the Syrian Virtual University (SVU, graduated 2024) and currently pursuing a Bachelor of Science in Computer Science (BCS) at University of the People. Experienced in building responsive, full-stack web applications using HTML5, CSS3, JavaScript (ES6+), React.js, Next.js, and Vite, paired with PHP back-end development, relational databases (MySQL, SQL Server), REST/third-party APIs, and WhatsApp order workflows, as well as Freelance Developer and Founder of Jupiter Agency.",
     },
     education: {
       degree: {
-        ar: "دبلوم تقاني في علوم الحاسوب (TIC)",
-        en: "Technical Diploma in Computer Science (TIC)",
+        ar: "بكالوريوس العلوم في علوم الحاسوب (BCS) — قيد الدراسة / دبلوم تقاني في علوم الحاسوب (TIC)",
+        en: "B.S. in Computer Science (BCS) — In Progress / Technical Diploma in Computer Science (TIC)",
       },
       institution: {
-        ar: "الجامعة الافتراضية السورية (SVU) — 2024",
-        en: "Syrian Virtual University (SVU) — Graduated 2024",
+        ar: "جامعة الشعب الأمريكية (UoPeople) — الجامعة الافتراضية السورية (SVU — 2024)",
+        en: "University of the People (UoPeople) — Syrian Virtual University (SVU — 2024)",
       },
       coursework: {
         ar: [
@@ -96,7 +96,7 @@ export const portfolioData = {
       items: [
         "HTML5 & CSS3",
         "JavaScript (ES6+)",
-        "React.js & Vite",
+        "React.js, Next.js & Vite",
         "Responsive Web Design & UI/UX",
         "Component-Based Architecture",
       ],
@@ -107,8 +107,8 @@ export const portfolioData = {
         en: "Back-End & Integration",
       },
       items: [
-        "PHP",
-        "REST & Third-Party APIs",
+        "PHP & REST APIs",
+        "Next.js Full-Stack & Third-Party APIs",
         "WhatsApp Order & Booking Flows",
       ],
     },
@@ -149,10 +149,10 @@ export const portfolioData = {
         en: "Jupiter Agency Website",
       },
       description: {
-        ar: "موقع تعريفي لوكالة رقمية يعرض خدمات تصميم الويب وحلول الحجز والطلبات التجارية.",
+        ar: "موقع تعريفي لوكالة رقمية يعرض خدمات تطوير الويب وحلول الحجز والطلبات التجارية.",
         en: "Digital agency showcase presenting web design, booking solutions, and commercial web services.",
       },
-      stack: ["React", "Vite", "Responsive UI"],
+      stack: ["React", "Next.js", "Vite", "Responsive UI"],
       link: "https://jupiter-agency.pages.dev",
     },
     {
@@ -163,9 +163,9 @@ export const portfolioData = {
       },
       description: {
         ar: "معرض أعمال شخصي لعرض المشاريع المنفذة والروابط الحية والمهارات البرمجية.",
-        en: "Personal developer portfolio highlighting front-end builds, UI work, and live web deployments.",
+        en: "Personal developer portfolio highlighting full-stack builds, UI work, and live web deployments.",
       },
-      stack: ["React", "Vite", "UI/UX"],
+      stack: ["React", "Vite", "Three.js 3D", "UI/UX"],
       link: "https://my-portfolio-rn7.pages.dev",
     },
     {
@@ -247,4 +247,4 @@ export const portfolioData = {
       link: "https://syria-tic.rf.gd",
     },
   ],
-};
+}
